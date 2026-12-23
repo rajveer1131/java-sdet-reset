@@ -1,6 +1,5 @@
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
 public class StringAndArrayBasics {
@@ -25,7 +24,7 @@ public class StringAndArrayBasics {
 
     public static int[] findStats(int[] array){
         if(array == null || array.length < 2)
-            throw new IllegalArgumentException("Enter Array Size must be 3 or greater");
+            throw new IllegalArgumentException("Enter Array Size must be 2 or greater");
 
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
@@ -37,8 +36,6 @@ public class StringAndArrayBasics {
                 max = j;
             } else if (j > sLargest && j!=max) {
                 sLargest = j;
-            }else{
-                sLargest = min;
             }
 
             if (j < min) {
@@ -46,16 +43,20 @@ public class StringAndArrayBasics {
             }
 
         }
+        if(sLargest == Integer.MIN_VALUE){
+            throw new IllegalArgumentException("Enter Arrays that has Distinct Second largets value");
+        }
         return new int[]{max,min,sLargest};
     }
 
     public static Map<String,Integer> countWordFrequency(String sentence){
         Map<String,Integer> map = new HashMap<>();
 
-        if(sentence == null || sentence.isEmpty()){
+
+        if(sentence == null || sentence.isBlank()){
             throw new IllegalArgumentException("Enter Correct Sentence as Expected");
         }
-        sentence = sentence.toLowerCase();
+        sentence = sentence.toLowerCase().trim();
         for(String s:sentence.split("\\s+")){
             map.put(s,map.getOrDefault(s,0)+1);
         }
