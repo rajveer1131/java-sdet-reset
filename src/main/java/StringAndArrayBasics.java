@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class StringAndArrayBasics {
@@ -14,16 +15,17 @@ public class StringAndArrayBasics {
     }
 
     public static boolean isPalindrome(String input){
-        if(input.equals(reverseString(input))){
-            return true;
+        if(input == null ||input.isEmpty()){
+            throw new IllegalArgumentException("Enter Correct input as Expected");
         }
-        return false;
+        input = input.toLowerCase().replace(" ","");
+
+        return input.equals(reverseString(input));
     }
 
     public static int[] findStats(int[] array){
-        int [] ans = new int[3];
-
-        if(array.length < 2 ) return new int[]{0,0,0};
+        if(array == null || array.length < 2)
+            throw new IllegalArgumentException("Enter Array Size must be 3 or greater");
 
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
@@ -33,8 +35,10 @@ public class StringAndArrayBasics {
             if (j > max) {
                 sLargest = max;
                 max = j;
-            } else if (j > sLargest) {
+            } else if (j > sLargest && j!=max) {
                 sLargest = j;
+            }else{
+                sLargest = min;
             }
 
             if (j < min) {
@@ -45,25 +49,40 @@ public class StringAndArrayBasics {
         return new int[]{max,min,sLargest};
     }
 
-    public static Map<Character,Integer> countWordFrequency(String sentence){
-        Map<Character,Integer> map = new HashMap<>();
+    public static Map<String,Integer> countWordFrequency(String sentence){
+        Map<String,Integer> map = new HashMap<>();
 
-        for(char c:sentence.toCharArray()){
-            map.put(c,map.getOrDefault(c,0)+1);
+        if(sentence == null || sentence.isEmpty()){
+            throw new IllegalArgumentException("Enter Correct Sentence as Expected");
+        }
+        sentence = sentence.toLowerCase();
+        for(String s:sentence.split("\\s+")){
+            map.put(s,map.getOrDefault(s,0)+1);
         }
         return map;
     }
 
     public static void main(String[] args){
-        String reversesString = reverseString("abcde");
-        System.out.println(reversesString);
+        System.out.println("String reverse Cases: ");
 
-        boolean isReverseEqual = isPalindrome("abcdcba");
-        System.out.println(isReverseEqual);
+        System.out.println("Happy String: \"abcde\" to "+reverseString("abcde"));
+//        System.out.println("Empty String: \"\" to "+reverseString(""));
+//        System.out.println("Null String: \"null\" to "+reverseString(null));
 
-        System.out.println(Arrays.toString(findStats(new int[]{-10,-2,-3,1})));
+        System.out.println("IsPalindrome Cases: ");
+        System.out.println("Happy String: \"abcdedcba\" to "+isPalindrome("abcdedcba"));
+//        System.out.println("False Palindrome String: \"abcde\" to "+isPalindrome(""));
+//        System.out.println("Null String: \"null\" to "+isPalindrome(null));
 
-        System.out.println(countWordFrequency("abcdeabcdefg bcscbackcsyghefi"));
+        System.out.println("Array Stats Cases: ");
+        System.out.println(Arrays.toString(findStats(new int[]{5,4,3})));
+//        System.out.println(Arrays.toString(findStats(new int[]{5,5,5})));
+//        System.out.println(Arrays.toString(findStats(new int[]{-5,-10,5})));
+//        System.out.println(Arrays.toString(findStats(new int[]{})));
+//        System.out.println(Arrays.toString(findStats(new int[]{5})));
+
+
+        System.out.println(countWordFrequency("abcdeabcdefg bcscbackcsyghefi   nhsu sfsf fa fas fsa    asf asf a"));
 
     }
 }
