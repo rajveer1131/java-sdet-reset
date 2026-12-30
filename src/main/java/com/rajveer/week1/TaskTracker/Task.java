@@ -1,14 +1,17 @@
 package com.rajveer.week1.TaskTracker;
 
 public class Task{
-    int id;
-    String title;
-    TaskStatus status;
-    int priority;
+    private int id;
+    private String title;
+    private TaskStatus status;
+    private int priority;
 
-    Task(int id,String title,int priority){
-        if(id <= 0 && (title == null || title.isBlank())){
-            throw new IllegalArgumentException("Wrong Arguments.Please check entered Data and Try Again");
+    public Task(int id,String title,int priority){
+        if(id <= 0){
+            throw new IllegalArgumentException("Id can never be less than 0. Try Again with a different id.");
+        }
+        if(title == null || title.isBlank()){
+            throw new IllegalArgumentException("Title can not be null or empty. Try again with a different title");
 
         }
         this.id = id;
