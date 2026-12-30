@@ -1,4 +1,4 @@
-package com.rajveer.week1.TaskTracker;
+package com.rajveer.week1.tasktracker;
 
 public enum TaskStatus {
     TODO,
