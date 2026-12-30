@@ -9,3 +9,8 @@ Week 1: Day 2 (23/12/2026)
 1. Added pom.xml and set up a clean maven project
 2. Made a new Class where i wrote 4 functions/methods with various types like calculating the freq or reversing the String etc.
 3. And will be pushing it today with this updated README.
+
+Week 1: Day 3 (30/12/2026) - Part 1
+1. Setup the New Task Project structure
+2. Added Custom Exception, Model and TaskStatus Enum today for now 
+
