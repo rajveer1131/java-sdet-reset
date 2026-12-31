@@ -13,4 +13,4 @@ Week 1: Day 2 (23/12/2026)
 Week 1: Day 3 (30/12/2026) - Part 1
 1. Setup the New Task Project structure
 2. Added Custom Exception, Model and TaskStatus Enum today for now 
-
+3. on 1/1/2027 - completed Task App and task service
