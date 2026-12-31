@@ -8,7 +8,7 @@ public class Task{
 
     public Task(int id,String title,int priority){
         if(id <= 0){
-            throw new IllegalArgumentException("Id can never be less than 0. Try Again with a different id.");
+            throw new IllegalArgumentException("Id must be greater than 0.");
         }
         if(title == null || title.isBlank()){
             throw new IllegalArgumentException("Title can not be null or empty. Try again with a different title");
@@ -46,6 +46,9 @@ public class Task{
     // setStatus()
 
     public void setStatus(TaskStatus status) {
+        if(status == null){
+            throw new IllegalArgumentException("Status can not be null.");
+        }
         this.status = status;
     }
 
